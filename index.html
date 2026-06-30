@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+  <title>加缪宇宙 · L'Univers de Camus</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23E8A838'/></svg>">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<div id="phone-frame">
+
+  <!-- ═══ 首页 ═══ -->
+  <div class="screen active" id="screen-home">
+    <div class="hero-bg"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-content">
+      <div class="hero-portrait-wrap">
+        <img class="hero-portrait" id="hero-portrait"
+             alt="Albert Camus"
+             src="img/camus-portrait.png"
+             onerror="this.style.display='none';document.getElementById('hero-fallback').style.display='flex';">
+        <div class="hero-portrait-fallback" id="hero-fallback" style="display:none;">
+          <span style="font-size:5rem;filter:grayscale(0.3);">🚬</span>
+        </div>
+        <div class="hero-portrait-frame"></div>
+      </div>
+      <div class="hero-text">
+        <p class="hero-years">1913 — 1960</p>
+        <h1 class="hero-name">ALBERT CAMUS</h1>
+        <p class="hero-cn-name">阿尔贝·加缪</p>
+        <div class="hero-quote-box">
+          <p class="hero-quote-fr">« Au milieu de l'hiver, j'apprenais enfin qu'il y avait en moi un été invaincu. »</p>
+          <p class="hero-quote-cn">在隆冬，我终于知道，我身上有一个不可战胜的夏天。</p>
+        </div>
+        <button class="hero-enter-btn" id="hero-enter">
+          <span>进入加缪的世界</span>
+          <span class="enter-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 人生长卷 ═══ -->
+  <div class="screen" id="screen-timeline">
+    <div class="screen-header">
+      <button class="back-btn" data-go="home">←</button>
+      <div class="screen-title">人生长卷<span class="fr">LA VIE</span></div>
+      <span class="screen-counter" id="tl-counter">1/21</span>
+    </div>
+    <div class="screen-body">
+      <div class="tl-card-scroll">
+        <div class="tl-card" id="tl-card"></div>
+      </div>
+      <div class="action-bar">
+        <button class="action-arrow" id="tl-prev">‹</button>
+        <div class="action-progress"><div class="action-progress-fill" id="tl-progress"></div></div>
+        <button class="action-next-btn" id="tl-next-btn">下一页 ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 局外人审判 ═══ -->
+  <div class="screen" id="screen-game">
+    <div class="screen-header">
+      <button class="back-btn" data-go="home">←</button>
+      <div class="screen-title">局外人审判<span class="fr">L'ÉTRANGER</span></div>
+    </div>
+    <div class="screen-body" id="game-body">
+      <div class="game-stage" id="game-stage"></div>
+    </div>
+  </div>
+
+  <!-- ═══ 对话加缪 ═══ -->
+  <div class="screen" id="screen-chat">
+    <div class="screen-header">
+      <button class="back-btn" data-go="home">←</button>
+      <div class="screen-title">对话加缪<span class="fr">DIALOGUE</span></div>
+    </div>
+    <div class="screen-body">
+      <div class="chat-area" id="chat-area"></div>
+      <div class="chat-topics" id="chat-topics"></div>
+      <div class="chat-input-bar">
+        <input type="text" class="chat-input" id="chat-input" placeholder="问加缪任何问题…" autocomplete="off">
+        <button class="chat-send" id="chat-send">→</button>
+      </div>
+      <div class="action-bar">
+        <button class="action-next-btn" data-go="graph">继续 · 思想宇宙 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 思想宇宙 ═══ -->
+  <div class="screen" id="screen-graph">
+    <div class="screen-header">
+      <button class="back-btn" data-go="home">←</button>
+      <div class="screen-title">思想宇宙<span class="fr">PENSÉE</span></div>
+    </div>
+    <div class="screen-body">
+      <div class="graph-legend">
+        <div class="gl-item"><span class="gl-dot" style="background:#E8A838"></span>加缪</div>
+        <div class="gl-item"><span class="gl-dot" style="background:#C75B12"></span>概念</div>
+        <div class="gl-item"><span class="gl-dot" style="background:#8E44AD"></span>作品</div>
+        <div class="gl-item"><span class="gl-dot" style="background:#E74C3C"></span>人物</div>
+        <div class="gl-item"><span class="gl-dot" style="background:#2E86C1"></span>地点</div>
+      </div>
+      <svg class="graph-svg" id="graph-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="graph-modal" id="graph-modal">
+        <button class="graph-modal-close" id="graph-modal-close">×</button>
+        <h3 id="gm-title"></h3>
+        <p class="gm-fr" id="gm-fr"></p>
+        <p class="gm-cn" id="gm-cn"></p>
+      </div>
+      <div class="action-bar">
+        <button class="action-next-btn" data-go="quotes">继续 · 语录长廊 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 语录长廊 ═══ -->
+  <div class="screen" id="screen-quotes">
+    <div class="screen-header">
+      <button class="back-btn" data-go="home">←</button>
+      <div class="screen-title">语录长廊<span class="fr">CITATIONS</span></div>
+      <span class="screen-counter" id="q-counter">1/23</span>
+    </div>
+    <div class="screen-body">
+      <div class="quote-stage">
+        <div class="quote-card" id="quote-card"></div>
+      </div>
+      <div class="action-bar">
+        <button class="action-arrow" id="q-prev">‹</button>
+        <button class="action-shuffle" id="q-shuffle">🔀</button>
+        <button class="action-next-btn" id="q-next-btn">下一页 ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 私生活 ═══ -->
+  <div class="screen" id="screen-private">
+    <div class="screen-header">
+      <button class="back-btn" data-go="home">←</button>
+      <div class="screen-title">私生活<span class="fr">VIE PRIVÉE</span></div>
+      <span class="screen-counter" id="pv-counter">1/8</span>
+    </div>
+    <div class="screen-body">
+      <div class="pv-card-scroll">
+        <div class="pv-card" id="pv-card"></div>
+      </div>
+      <div class="action-bar">
+        <button class="action-arrow" id="pv-prev">‹</button>
+        <div class="pv-dots" id="pv-dots"></div>
+        <button class="action-next-btn" id="pv-next-btn">下一页 ›</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ 底部导航 ═══ -->
+<nav class="bottom-nav">
+  <button class="nav-dot active" data-go="home" title="首页">⌂</button>
+  <button class="nav-dot" data-go="timeline" title="人生">♡</button>
+  <button class="nav-dot" data-go="game" title="审判">⚖</button>
+  <button class="nav-dot" data-go="chat" title="对话">💬</button>
+  <button class="nav-dot" data-go="graph" title="思想">✦</button>
+  <button class="nav-dot" data-go="quotes" title="语录">❝</button>
+  <button class="nav-dot" data-go="private" title="私生活">☘</button>
+</nav>
+
+<!-- ═══ 动态弹窗 ═══ -->
+<div class="choice-hint" id="choice-hint"></div>
+<div class="achievement-popup" id="achievement-popup">
+  <span class="ap-icon" id="ap-icon">🏆</span>
+  <div class="ap-text">
+    <div class="ap-title">成就解锁</div>
+    <div class="ap-name" id="ap-name"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
